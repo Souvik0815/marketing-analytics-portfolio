@@ -17,6 +17,20 @@ This portfolio simulation covers 48,000 assigned users across eight weekly cohor
 
 **Reproduce.** Run `python marketing.py` with Python 3. It creates a local SQLite experiment, executes [the cohort query](marketing.sql), checks denominators and order totals, and writes [the weekly report](weekly_channels.csv). The CSV contains revenue contribution net of contact cost in cents plus sufficient statistics for uncertainty estimates.
 
+## How much can contact prices rise?
+
+Run `python sensitivity.py` from this folder to reprice the published weekly report. Each scenario raises all three channel prices by the same percentage and holds assignments and purchases fixed. Conversion therefore stays constant. The script recalculates net margin and its 95% interval from the adjusted user-level first and second moments.
+
+| Price multiplier | Overall incremental cents per assigned user (95% CI) | Push | SMS |
+|---|---:|---:|---:|
+| 1× | +3.39 [−1.60, 8.38] | +10.50 | −8.99 |
+| 1.25× | +1.64 [−3.35, 6.63] | +10.25 | −13.49 |
+| 1.5× | −0.11 [−5.10, 4.88] | +10.00 | −17.99 |
+| 2× | −3.61 [−8.60, 1.38] | +9.50 | −26.99 |
+| 4× | −17.61 [−22.60, −12.61] | +7.50 | −62.99 |
+
+With the equal channel mix, baseline contact cost averages 7 cents. A rise of roughly 48% consumes the estimated 3.39-cent incremental margin. This is a point-estimate threshold; profitability is uncertain even at baseline. At double prices, pause an all-channel expansion and test push separately: its estimated margin is +9.50 cents [1.71, 17.29], while SMS is −26.99 cents [−36.32, −17.66]. At four times the price, even the push interval includes zero. These exploratory scenarios concern synthetic data and do not predict behavioral responses to changes in channel mix.
+
 ---
 
 ## Earlier single-channel exercise
