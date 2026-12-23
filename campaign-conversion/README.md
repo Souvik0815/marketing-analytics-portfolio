@@ -1,3 +1,26 @@
+# Marketing campaign analytics
+
+## Should the team scale its reminder campaign?
+
+This portfolio simulation covers 48,000 assigned users across eight weekly cohorts and three channels. The randomized comparison is reminder versus holdout **within** each channel and week. Channel membership itself is not randomized. All inputs, costs and outcomes are synthetic.
+
+| Segment | Seven-day conversion lift (percentage points, 95% CI) | Incremental net margin per assigned user (cents, 95% CI) |
+|---|---:|---:|
+| Overall | 1.21 [0.66, 1.76] | +3.39 [−1.60, 8.38] |
+| Email | 1.20 [0.25, 2.15] | +8.67 [−0.04, 17.38] |
+| Push | 1.42 [0.56, 2.29] | +10.50 [2.71, 18.29] |
+| SMS | 1.01 [−0.01, 2.04] | −8.99 [−18.32, 0.34] |
+
+**Decision.** Purchases increased, but the overall interval for incremental margin spans zero. In this scenario, prioritize a fresh push-channel test before expanding spend. SMS illustrates why conversion alone can mislead: its 18-cent contact cost outweighs the estimated gain in purchase margin. Channel intervals are exploratory and unadjusted for multiple comparisons.
+
+**Measurement.** Each arm has 1,000 users per week and channel. Count a buyer once for days 0–6, retain nonbuyers, and include eligible repeat purchases in margin. Deduct contact costs from the reminder group. Report differences of user means with large-sample 95% intervals using independent-arm variance estimates. Pooling uses the balanced simulated channel mix. Costs exclude fixed overhead; refunds, opt-outs and real-world delivery effects are outside the simulation.
+
+**Reproduce.** Run `python marketing.py` with Python 3. It creates a local SQLite experiment, executes [the cohort query](marketing.sql), checks denominators and order totals, and writes [the weekly report](weekly_channels.csv). The CSV contains revenue contribution net of contact cost in cents plus sufficient statistics for uncertainty estimates.
+
+---
+
+## Earlier single-channel exercise
+
 # Does a reminder change seven-day purchase conversion?
 
 A reproducible marketing analytics exercise with simulated users and purchases. The input probabilities are deliberately set to 10% for control and 11.5% for the reminder. The simulation illustrates how sampling uncertainty affects a decision. It contains no PayPal or customer data.
